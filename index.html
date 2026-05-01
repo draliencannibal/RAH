@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bowser</title>
+<style>
+
+    body {
+
+        height: 100vh;
+        width: 100vw;
+        background-image: url('https://i.ibb.co/ycG4QtC7/bowser-fart-1.gif');
+        background-size: repeat;
+        background-position: center;
+    }
+
+    #bvoinggin {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background-image: url('https://i.ibb.co/zHsySQSF/bigser.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
+</style>
+</head>
+<body>
+    <div id="bvoinggin"></div>
+
+    <script>
+        const bvoinggin = document.getElementById('bvoinggin');
+        let posX = Math.random() * (window.innerWidth - 200);
+        let posY = Math.random() * (window.innerHeight - 200);
+        let velX = 3 + Math.random() * 3; 
+        let velY = 3 + Math.random() * 3;
+
+        function update() {
+            posX += velX;
+            posY += velY;
+
+            if(posX <= 0 || posX >= window.innerWidth - 200) velX *= -1;
+            if(posY <= 0 || posY >= window.innerHeight - 200) velY *= -1;
+
+            bvoinggin.style.left = posX + 'px';
+            bvoinggin.style.top = posY + 'px';
+
+            requestAnimationFrame(update);
+        }
+
+        update();
+
+        window.addEventListener('resize', () => {
+            if(posX > window.innerWidth - 200) posX = window.innerWidth - 200;
+            if(posY > window.innerHeight - 200) posY = window.innerHeight - 200;
+        });
+    </script>
+</body>
+</html>
